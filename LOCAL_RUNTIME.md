@@ -1,7 +1,8 @@
 This fork retains the MIT upstream license in `license.txt`. Its origin is
 `Reese-max/travel-planning-app`; upstream is `https://github.com/itskovacs/trip.git`.
 
-Run an isolated build and real HTTP smoke test with Docker Compose v2:
+Run an isolated build and real HTTP smoke test on Linux with Docker Compose v2
+and the local Docker daemon at `/var/run/docker.sock`:
 
 ```sh
 python scripts/check_runtime.py --out runtime-evidence/local.json

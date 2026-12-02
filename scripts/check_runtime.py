@@ -112,7 +112,6 @@ def main():
             request("DELETE", f"/api/trips/{trip_id}", token=token)
             request("GET", f"/api/trips/{trip_id}", token=token, expected=404)
             receipt["checks"][current] = "PASS"
-            receipt["status"] = "PASS"
         except Exception as exc:
             receipt["checks"][current] = "FAIL"
             receipt.update(status="FAIL", reason=str(exc))
@@ -121,7 +120,10 @@ def main():
                 try:
                     run(base + ["down", "--volumes", "--remove-orphans"], "cleanup", 120)
                 except Exception as exc:
+                    receipt["checks"]["cleanup"] = "FAIL"
                     receipt.update(status="FAIL", cleanup_error=str(exc))
+            if all(status == "PASS" for status in receipt["checks"].values()):
+                receipt["status"] = "PASS"
             receipt["completed_at"] = datetime.now(timezone.utc).isoformat()
             save()
             print(json.dumps(receipt))
